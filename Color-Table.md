@@ -24,6 +24,7 @@ Given the Color Table is linked to a Pixmap Table, the Color Table is used for s
 | `constant_alpha` | UINT8 | Defines the alpha channel value each `Color` record within this table will have |
 
 # Table Links
+## Visual Overview
 | Bit Index | 0..7 |
 | ------- | ---- |
 | | reserved |
