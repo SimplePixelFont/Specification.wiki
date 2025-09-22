@@ -40,7 +40,7 @@ Given the Color Table is linked to a Pixmap Table, the Color Table is used for s
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `constant_alpha` | UINT8 | Defines the alpha channel value the Color record. This must only be supplied if the `constant_alpha` configuration flag is not set. |
+| `constant_alpha` | OPTIONAL{UINT8} | Defines the alpha channel value of the Color record. This must only be supplied if the `constant_alpha` configuration flag is not set. |
 | `r` | UINT8 | Defines the red channel value of the Color record.
 | `g` | UINT8 | Defines the green channel value of the Color record.
 | `b` | UINT8 | Defines the blue channel value of the Color record.
