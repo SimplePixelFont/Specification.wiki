@@ -1,6 +1,6 @@
 # Color Table
 
-Given the Color Table is linked to a Pixmap Table, the Color Table is used for storing colors which are mapped to the pixels of a pixmap. Otherwise, this table can also be used to simply store sets of colors. colors must follow the RGBA color type, consisting of a red, green, blue, and alpha channel. Due the structure record values follow, these channel values are supplied in `ARGB` (Alpha channel value is first).
+Given the Color Table is linked to a Pixmap Table, the Color Table is used for storing colors which are mapped to the pixels of a pixmap. Otherwise, this table can also be used to simply store sets of colors. Colors must follow the RGBA color type, consisting of a red, green, blue, and alpha channel. Due to the structure record values follow, these channel values are supplied in `ARGB` (Alpha channel value is first).
 
 # Modifier Flags
 
