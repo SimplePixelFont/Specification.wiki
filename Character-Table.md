@@ -1,6 +1,6 @@
 # Character Table
 
-The `CharacterTable`'s main purpose is to define mappings between pixmaps and utf8-valid grapheme clusters.
+`CharacterTable`s are used to define mappings between pixmaps and utf8-valid grapheme clusters. Additionally, they may contain extra rendering information for each character.
 
 # Modifier Flags
 The following is a visual overview of the modifier flags byte. Followed by a table explaining each flag in-depth.
@@ -17,7 +17,6 @@ The following is a visual overview of the modifier flags byte. Followed by a tab
 | Bit Index | 0 | 1..7 |
 | ------- | ----- | ---- |
 | |`constant_cluster_codepoints` | reserved |
-
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `constant_cluster_codepoints` | UINT8 | If set to 1, then each `Character` record `grapheme_cluster` field must have the supplied amount of bytes. |
