@@ -15,27 +15,25 @@ Stores RGBA color values that can be referenced by pixmap data.
 
 | Bit | Name | Description |
 | --- | ---- | ----------- |
-| 0 | `use_color_type` |  |
+| 0 | `use_color_type` | Each record includes a `color_type` field indicating the color mutability type. |
 | 1-7 | — | Reserved for future use. |
 
 ### Flag Details
 
-- **`use_color_type`**: # use_color_type details
-
-Write the documentation content for use_color_type details here.
+- **`use_color_type`**: When disabled, the default color type is dynamic. The rendering engine may change the RGBA color to support features such as, but not limited to; text color, and/or palette theming.
 
 ## Configuration Flags
 
 | Bit | Name | Description |
 | --- | ---- | ----------- |
-| 0 | `use_constant_alpha` |  |
+| 0 | `use_constant_alpha` | All colors in this table share the same alpha value. |
 | 1-7 | — | Reserved for future use. |
 
 ### Configuration Values
 
 | Name | Type | Condition | Description |
 | ---- | ---- | --------- | ----------- |
-| `constant_alpha` | `u8` |  |  |
+| `constant_alpha` | `u8` | If `use_constant_alpha` is enabled. | The alpha channel value applied to all colors in this table. |
 
 ## Record Fields
 
@@ -44,45 +42,37 @@ Each record contains the following fields in order:
 
 | Field | Type | Condition | Description |
 | ----- | ---- | --------- | ----------- |
-| `color_type` | `[TYPE_PLACEHOLDER]` | # color_type
-
-Write the documentation content for color_type here. | # color_type
-
-Write the documentation content for color_type here. |
-| `alpha` | `[TYPE_PLACEHOLDER]` | # alpha
-
-Write the documentation content for alpha here. | # alpha
-
-Write the documentation content for alpha here. |
-| `red` | `[TYPE_PLACEHOLDER]` | # red
-
-Write the documentation content for red here. | # red
-
-Write the documentation content for red here. |
-| `green` | `[TYPE_PLACEHOLDER]` | # green
-
-Write the documentation content for green here. | # green
-
-Write the documentation content for green here. |
-| `blue` | `[TYPE_PLACEHOLDER]` | # blue
-
-Write the documentation content for blue here. | # blue
-
-Write the documentation content for blue here. |
-
-## Examples
+| `color_type` | `[TYPE_PLACEHOLDER]` | If `use_color_type` modifier is enabled. | Color Type value (0 = Dynamic, 1 = Absolute). |
+| `alpha` | `[TYPE_PLACEHOLDER]` | If `constant_alpha` configuration is **not** set | Alpha channel value (0 = fully transparent, 255 = fully opaque). |
+| `red` | `[TYPE_PLACEHOLDER]` | Always present | Red channel value. |
+| `green` | `[TYPE_PLACEHOLDER]` | Always present | Green channel value. |
+| `blue` | `[TYPE_PLACEHOLDER]` | Always present | Blue channel value. |
 
 
-Provide example records demonstrating various field combinations:
+### Record Layout Examples
 
-**Example 1: Minimal record** (no optional fields)
+**Example 1: Minimal record** (no modifiers or configurations)
 ```
-[EXAMPLE_PLACEHOLDER]
+Byte layout:  [red] [green] [blue]
+Binary:       11111111 00000000 10101010
+Hex:          FF       00       AA
+Color:        rgb(255, 0, 170) - fully opaque magenta
 ```
 
-**Example 2: With optional fields**
+**Example 2: With custom alpha** (constant_alpha not set)
 ```
-[EXAMPLE_PLACEHOLDER]
+Byte layout:  [alpha] [red] [green] [blue]
+Binary:       10000000 11111111 11111111 11111111
+Hex:          80       FF       FF       FF
+Color:        rgba(255, 255, 255, 128) - 50% transparent white
+```
+
+**Example 3: With all optional fields**
+```
+Byte layout:  [color_type] [alpha] [red] [green] [blue]
+Binary:       00000001 11111111 00000000 00000000 00000000
+Hex:          01       FF       00       00       00
+Color:        rgba(0, 0, 0, 255) - absolute black (cannot / should not be modified by renderer)
 ```
 
 
