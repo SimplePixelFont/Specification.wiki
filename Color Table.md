@@ -50,11 +50,11 @@ Each record contains the following fields in order:
 
 | Field | Type | Condition | Description |
 | ----- | ---- | --------- | ----------- |
-| `color_type` | `[TYPE_PLACEHOLDER]` | If `use_color_type` modifier is enabled. | Color Type value (0 = Dynamic, 1 = Absolute). |
-| `alpha` | `[TYPE_PLACEHOLDER]` | If `constant_alpha` configuration is **not** set | Alpha channel value (0 = fully transparent, 255 = fully opaque). |
-| `red` | `[TYPE_PLACEHOLDER]` | Always present | Red channel value. |
-| `green` | `[TYPE_PLACEHOLDER]` | Always present | Green channel value. |
-| `blue` | `[TYPE_PLACEHOLDER]` | Always present | Blue channel value. |
+| `color_type` | `u8` | If `use_color_type` modifier is enabled. | Color Type value (0 = Dynamic, 1 = Absolute). |
+| `alpha` | `u8` | If `constant_alpha` configuration is **not** set | Alpha channel value (0 = fully transparent, 255 = fully opaque). |
+| `red` | `u8` | Always present | Red channel value. |
+| `green` | `u8` | Always present | Green channel value. |
+| `blue` | `u8` | Always present | Blue channel value. |
 
 
 ### Record Layout Examples

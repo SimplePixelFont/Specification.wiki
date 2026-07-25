@@ -8,7 +8,7 @@ Stores glyph data as collections of pixels within pixmaps, representing the visu
 ## Table Structure
 
 ### Identifier
-- **Value**: `[IDENTIFIER_PLACEHOLDER]`
+- **Value**: `0x02`
 
 
 ## Configuration Flags
@@ -51,16 +51,16 @@ Each record contains the following fields in order:
 
 | Field | Type | Condition | Description |
 | ----- | ---- | --------- | ----------- |
-| `width` | `[TYPE_PLACEHOLDER]` | 	If use_constant_width is not enabled.
+| `width` | `u8` | 	If use_constant_width is not enabled.
  | Width of this pixmap in pixels.
  |
-| `height` | `[TYPE_PLACEHOLDER]` | 	If use_constant_height is not enabled.
+| `height` | `u8` | 	If use_constant_height is not enabled.
  | Height of this pixmap in pixels.
  |
-| `bits_per_pixel` | `[TYPE_PLACEHOLDER]` | 	If use_constant_bits_per_pixel is not enabled.
+| `bits_per_pixel` | `u8` | 	If use_constant_bits_per_pixel is not enabled.
  | Bits used to represent each pixel of this pixmap (only 1-8 supported).
  |
-| `data` | `[TYPE_PLACEHOLDER]` | Always present.
+| `data` | `Vec<u8>` | Always present.
  | Packed pixel data as a bit array
  |
 
