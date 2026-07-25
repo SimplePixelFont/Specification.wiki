@@ -49,8 +49,7 @@ Defines mappings between UTF-8 codepoint sequences (characters) and their visual
 
 | Name            | Type      | Condition                          | Description                                                   |
 | --------------- | --------- | ---------------------------------- | ------------------------------------------------------------- |
-| `pixmap_tables` | `Vec<u8>` | If `link_pixmap_tables` is enabled. | Length byte followed by that many Pixmap Table indices this character table may reference.
- |
+| `pixmap_tables` | `Vec<u8>` | If `link_pixmap_tables` is enabled. | Length byte followed by that many Pixmap Table indices this character table may reference. |
 
 ## Character Record
 
@@ -59,15 +58,9 @@ Each character record contains the following fields in order:
 | Field                | Type                 | Condition                                       | Description                                                                                 |
 | -------------------- | -------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | `advance_x`          | `u8`                 | If `use_advance_x` modifier is enabled. | Number of pixels to advance horizontally after rendering this character.                     |
-| `pixmap_index`       | `u8`                 | If `use_pixmap_index` modifier is enabled.
- | Index of the pixmap within the referenced Pixmap Table(s).
-                                   |
-| `pixmap_table_index` | `u8` | If `use_pixmap_table_index` modifier is enabled.
- | Index of the specific Pixmap Table to use for this character.
-                                |
-| `code_points`         | `String`                | Always present
- | UTF-8 encoded codepoint sequence (null-terminated unless `constant_code_point_count` is set).
- |
+| `pixmap_index`       | `u8`                 | If `use_pixmap_index` modifier is enabled. | Index of the pixmap within the referenced Pixmap Table(s).                                   |
+| `pixmap_table_index` | `u8` | If `use_pixmap_table_index` modifier is enabled. | Index of the specific Pixmap Table to use for this character.                                |
+| `code_points`         | `String`                | Always present | UTF-8 encoded codepoint sequence (null-terminated unless `constant_code_point_count` is set). |
 
 ### Record Layout Examples
  

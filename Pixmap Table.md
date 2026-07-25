@@ -32,17 +32,14 @@ Stores glyph data as collections of pixels within pixmaps, representing the visu
 
 | Bit | Name | Description |
 | --- | ---- | ----------- |
-| 0 | `link_color_tables` | This table links to one or more Color Tables for palette mapping
- |
+| 0 | `link_color_tables` | This table links to one or more Color Tables for palette mapping |
 | 1-7 | — | Reserved for future use. |
 
 ### Link Arrays
 
 | Name | Type | Condition | Description |
 | ---- | ---- | --------- | ----------- |
-| `color_tables` | `Vec<u8>` | If `link_color_tables` is enabled.
- | Length byte followed by that many Color Table indices supplying the palette that pixel values index into.
- |
+| `color_tables` | `Vec<u8>` | If `link_color_tables` is enabled. | Length byte followed by that many Color Table indices supplying the palette that pixel values index into. |
 
 ## Record Fields
 
@@ -51,18 +48,11 @@ Each record contains the following fields in order:
 
 | Field | Type | Condition | Description |
 | ----- | ---- | --------- | ----------- |
-| `width` | `u8` | 	If use_constant_width is not enabled.
- | Width of this pixmap in pixels.
- |
-| `height` | `u8` | 	If use_constant_height is not enabled.
- | Height of this pixmap in pixels.
- |
-| `bits_per_pixel` | `u8` | 	If use_constant_bits_per_pixel is not enabled.
- | Bits used to represent each pixel of this pixmap (only 1-8 supported).
- |
-| `data` | `Vec<u8>` | Always present.
- | Packed pixel data as a bit array
- |
+| `width` | `u8` | If `use_constant_width` is not enabled. | Width of this pixmap in pixels. |
+| `height` | `u8` | If `use_constant_height` is not enabled.
+ | Height of this pixmap in pixels. |
+| `bits_per_pixel` | `u8` | If `use_constant_bits_per_pixel` is not enabled. | Bits used to represent each pixel of this pixmap (only 1-8 supported). |
+| `data` | `Vec<u8>` | Always present. | Packed pixel data as a bit array |
 
 ### Pixel Data Encoding
  
