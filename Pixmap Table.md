@@ -49,8 +49,7 @@ Each record contains the following fields in order:
 | Field | Type | Condition | Description |
 | ----- | ---- | --------- | ----------- |
 | `width` | `u8` | If `use_constant_width` is not enabled. | Width of this pixmap in pixels. |
-| `height` | `u8` | If `use_constant_height` is not enabled.
- | Height of this pixmap in pixels. |
+| `height` | `u8` | If `use_constant_height` is not enabled. | Height of this pixmap in pixels. |
 | `bits_per_pixel` | `u8` | If `use_constant_bits_per_pixel` is not enabled. | Bits used to represent each pixel of this pixmap (only 1-8 supported). |
 | `data` | `Vec<u8>` | Always present. | Packed pixel data as a bit array |
 
