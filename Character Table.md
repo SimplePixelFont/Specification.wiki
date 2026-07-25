@@ -36,7 +36,7 @@ Defines mappings between UTF-8 codepoint sequences (characters) and their visual
 
 | Name                       | Type | Condition                                    | Description                                                         |
 | -------------------------- | ---- | -------------------------------------------- | ------------------------------------------------------------------- |
-| `constant_code_point_count` | `u8` | If `use_constant_code_point_count` is enabled. | The exact codepoint length of each `code_points` field in this table |
+| `constant_code_point_count` | `u8` | If `use_constant_code_point_count` is enabled. | The exact code point length of each `code_points` field in this table |
 
 ### Table Links
 
@@ -58,9 +58,9 @@ Each character record contains the following fields in order:
 | Field                | Type                 | Condition                                       | Description                                                                                 |
 | -------------------- | -------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | `advance_x`          | `u8`                 | If `use_advance_x` modifier is enabled. | Number of pixels to advance horizontally after rendering this character.                     |
-| `pixmap_index`       | `u8`                 | If `use_pixmap_index` modifier is enabled. | Index of the pixmap within the referenced Pixmap Table(s).                                   |
+| `pixmap_index`       | `u8`                 | If `use_pixmap_index` modifier is enabled. | Index of the pixmap within the referenced Pixmap Tables.                                   |
 | `pixmap_table_index` | `u8` | If `use_pixmap_table_index` modifier is enabled. | Index of the specific Pixmap Table to use for this character.                                |
-| `code_points`         | `String`                | Always present | UTF-8 encoded codepoint sequence (null-terminated unless `constant_code_point_count` is set). |
+| `code_points`         | `String`                | Always present | UTF-8 encoded code point sequence (null-terminated unless `constant_code_point_count` is set). |
 
 ### Record Layout Examples
  
