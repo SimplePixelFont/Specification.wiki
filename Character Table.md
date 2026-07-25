@@ -22,7 +22,7 @@ Defines mappings between UTF-8 codepoint sequences (characters) and their visual
 #### Flag Details
 
 - **`use_advance_x`**: When disabled, the default advance is the pixmap's width. Letter spacing, if any, is added to the advance value.
-- **`use_pixmap_index`**: When disabled, the pixmap index defaults to match the character record index (1:1 mapping).
+- **`use_pixmap_index`**: When disabled, the pixmap index defaults to match the character record index creating a one to one mapping.
 - **`use_pixmap_table_index`**: When disabled, the renderer searches linked Pixmap Tables in order until finding a valid pixmap at the character's index. The first pixmap linked will have priority over the last.
 
 ### Configuration Flags
@@ -60,7 +60,7 @@ Each character record contains the following fields in order:
 | `advance_x`          | `u8`                 | If `use_advance_x` modifier is enabled. | Number of pixels to advance horizontally after rendering this character.                     |
 | `pixmap_index`       | `u8`                 | If `use_pixmap_index` modifier is enabled. | Index of the pixmap within the referenced Pixmap Tables.                                   |
 | `pixmap_table_index` | `u8` | If `use_pixmap_table_index` modifier is enabled. | Index of the specific Pixmap Table to use for this character.                                |
-| `code_points`         | `String`                | Always present | UTF-8 encoded code point sequence (null-terminated unless `constant_code_point_count` is set). |
+| `code_points`         | `String`                | Always present | UTF-8 encoded code point sequence, null-terminated unless `constant_code_point_count` is set. |
 
 ### Record Layout Examples
  
