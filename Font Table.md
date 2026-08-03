@@ -29,14 +29,14 @@ The Font Table has no configuration flags currently, and therefore no configurat
 
 | Bit | Name | Description |
 | --- | ---- | ----------- |
-| 0 | `link_character_tables` | This table links to one or more Character Tables. |
+| 0 | `link_character_tables` | This table links to any number of Character Tables. |
 | 1-7 | — | Reserved for future use. |
 
 ### Link Arrays
 
 | Name | Type | Condition | Description |
 | ---- | ---- | --------- | ----------- |
-| `character_tables` | `Vec<u8>` | If `link_character_tables` is enabled. | Length byte followed by that many Character Table indices this font table may reference. |
+| `character_tables` | `Vec<u8>` | If `link_character_tables` is enabled. | Characters Tables supplying the set of characters each record can include. |
 
 ## Record Fields
 
@@ -45,11 +45,11 @@ Each record contains the following fields in order:
 
 | Field | Type | Condition | Description |
 | ----- | ---- | --------- | ----------- |
-| `name` | `CString` | Always present. | Human-readable font name. |
-| `author` | `CString` | Always present. | Author, manufacturer, or credits for the font. |
+| `name` | `String` | Always present. | Human-readable font name. |
+| `author` | `String` | Always present. | Author, manufacturer, or credits for the font. |
 | `version` | `u8` | Always present. | Revision number of this font, |
 | `font_type` | `u8` | Always present. | Style of this font (0 = Regular, 1 = Bold, 2 = Italic). |
-| `character_table_indexes` | `Vec<u8>` | Always present. | Length byte followed by that many Character Table indices this font may access and use. |
+| `linked_character_table_indexes` | `Vec<u8>` | Always present. | Length byte followed by that many Character Table indices this font may access and use. |
 
 ### Record Layout Examples
 
@@ -63,8 +63,8 @@ An unnamed, uncredited font drawing from a single Character Table.
 | 2    | `author`           | `00000000` | `00` | Empty author, terminator only        |
 | 3    | `version`          | `00000001` | `01` | Version 1                            |
 | 4    | `font_type`        | `00000000` | `00` | 0 = Regular                          |
-| 5    | `character_table_indexes` | `00000001` | `01` | Array length = 1                     |
-| 6    | `character_table_indexes` | `00000000` | `00` | Uses Character Table 0               |
+| 5    | `linked_character_table_indexes` | `00000001` | `01` | Array length = 1                     |
+| 6    | `linked_character_table_indexes` | `00000000` | `00` | Uses Character Table 0               |
  
 **Example 2: Typical record**
  
@@ -84,8 +84,8 @@ The font `Toys` by `Nice`, linking one Character Table.
 | 10   | —                  | `00000000` | `00` | Null terminator ends `author`        |
 | 11   | `version`          | `00000001` | `01` | Version 1                            |
 | 12   | `font_type`        | `00000000` | `00` | 0 = Regular                          |
-| 13   | `character_table_indexes` | `00000001` | `01` | Array length = 1                     |
-| 14   | `character_table_indexes` | `00000000` | `00` | Uses Character Table 0               |
+| 13   | `linked_character_table_indexes` | `00000001` | `01` | Array length = 1                     |
+| 14   | `linked_character_table_indexes` | `00000000` | `00` | Uses Character Table 0               |
  
 **Example 3: Non-ASCII metadata and multiple Character Tables**
  
@@ -106,9 +106,9 @@ The font `Toys` by `Nicé`, a bold variant drawing from two Character Tables. Th
 | 11   | —                  | `00000000` | `00` | Null terminator ends `author`        |
 | 12   | `version`          | `00000010` | `02` | Version 2                            |
 | 13   | `font_type`        | `00000001` | `01` | 1 = Bold                             |
-| 14   | `character_table_indexes` | `00000010` | `02` | Array length = 2                     |
-| 15   | `character_table_indexes` | `00000000` | `00` | Uses Character Table 0               |
-| 16   | `character_table_indexes` | `00000010` | `02` | Uses Character Table 2               |
+| 14   | `linked_character_table_indexes` | `00000010` | `02` | Array length = 2                     |
+| 15   | `linked_character_table_indexes` | `00000000` | `00` | Uses Character Table 0               |
+| 16   | `linked_character_table_indexes` | `00000010` | `02` | Uses Character Table 2               |
  
 ## Complete Table Example
  

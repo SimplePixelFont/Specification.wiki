@@ -1,8 +1,8 @@
-Defines mappings between UTF-8 codepoint sequences (characters) and their visual representations (pixmaps).
+Defines mappings between UTF-8 code point sequences (characters) and their visual representations (pixmaps).
 
 ## Use Cases
 
-- **Character-to-glyph mapping** - Associates text characters, including single utf8 codepoints, ligatures, and grapheme clusters, with their pixmap representation.
+- **Character-to-glyph mapping** - Associates text characters, including single utf8 code points, ligatures, and grapheme clusters, with their pixmap representation.
 
 
 ## Table Structure
@@ -36,20 +36,20 @@ Defines mappings between UTF-8 codepoint sequences (characters) and their visual
 
 | Name                       | Type | Condition                                    | Description                                                         |
 | -------------------------- | ---- | -------------------------------------------- | ------------------------------------------------------------------- |
-| `constant_code_point_count` | `u8` | If `use_constant_code_point_count` is enabled. | The exact code point length of each `code_points` field in this table |
+| `constant_code_point_count` | `u8` | If `use_constant_code_point_count` is enabled. | The exact code point length of all records' `code_points` fields in this table. |
 
 ### Table Links
 
 | Bit | Name                 | Description                                   |
 | --- | -------------------- | --------------------------------------------- |
-| 0   | `link_pixmap_tables` | This table links to one or more Pixmap Tables. |
+| 0   | `link_pixmap_tables` | This table links to any number of Pixmap Tables. |
 | 1-7 | —                    | Reserved for future use.                       |
 
 #### Link Arrays
 
 | Name            | Type      | Condition                          | Description                                                   |
 | --------------- | --------- | ---------------------------------- | ------------------------------------------------------------- |
-| `pixmap_tables` | `Vec<u8>` | If `link_pixmap_tables` is enabled. | Length byte followed by that many Pixmap Table indices this character table may reference. |
+| `pixmap_tables` | `Vec<u8>` | If `link_pixmap_tables` is enabled. | Pixmap Tables supplying the pixmaps each record may map to. |
 
 ## Character Record
 
@@ -60,7 +60,7 @@ Each character record contains the following fields in order:
 | `advance_x`          | `u8`                 | If `use_advance_x` modifier is enabled. | Number of pixels to advance horizontally after rendering this character.                     |
 | `pixmap_index`       | `u8`                 | If `use_pixmap_index` modifier is enabled. | Index of the pixmap within the referenced Pixmap Tables.                                   |
 | `pixmap_table_index` | `u8` | If `use_pixmap_table_index` modifier is enabled. | Index of the specific Pixmap Table to use for this character.                                |
-| `code_points`         | `String`                | Always present | UTF-8 encoded code point sequence, null-terminated unless `constant_code_point_count` is set. |
+| `code_points`         | `String`                | Always present. | UTF-8 encoded code point sequence, null-terminated unless `constant_code_point_count` is set. |
 
 ### Record Layout Examples
  
@@ -131,7 +131,7 @@ The ligature `!=` stored as a single character, with no constant code point coun
  
 The following byte sequence defines a minimal Character Table with two characters (`A` and `B`), using custom advance values and linking to one Pixmap Table:
  
-| Byte(s) | Binary     | Hex  | Description                                                    |
+| Bytes | Binary     | Hex  | Description                                                    |
 | ------- | ---------- | ---- | -------------------------------------------------------------- |
 | 1       | `00000001` | `01` | Table identifier for Character Table                           |
 | 2       | `00000011` | `03` | Modifier flags: `use_advance_x` and `use_pixmap_index` enabled |
