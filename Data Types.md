@@ -35,14 +35,16 @@ Distinguishes whether a color should be treated as fixed or can be themed and re
 
 ## FontType
 
-The typographic style a font represents.
+Bit flags describing the typographic style a font represents. No flags set means Regular.
 
 
-| Variant | Description |
-| ------- | ----------- |
-| `Regular` | The default variant of a font family.
+| Bit | Name | Description |
+| --- | ---- | ----------- |
+| 0 | `Bold` | The bold-weight variant of a font family.
  |
-| `Bold` | The bold-weight variant of a font family.
+| 1 | `Italic` | The italic or oblique variant of a font family.
  |
-| `Italic` | The italic or oblique variant of a font family.
- |
+| 2-7 | — | Reserved for future use. |
+
+No bits set represents `Regular`: The default variant of a font family.
+
